@@ -7,9 +7,20 @@ addBtn.addEventListener('click', function() {
     
     if (taskText !== "") {
         const li = document.createElement('li');
-        li.textContent = taskText;
+        li.textContent = taskText + " ";
         
+        // Tạo nút Xóa
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = "[X]";
+        deleteBtn.style.marginLeft = "10px";
+        
+        // Chức năng xóa
+        deleteBtn.addEventListener('click', function() {
+            li.remove();
+        });
+        
+        li.appendChild(deleteBtn);
         taskList.appendChild(li);
-        taskInput.value = ''; // Xóa nội dung input sau khi thêm
+        taskInput.value = ''; 
     }
 });
